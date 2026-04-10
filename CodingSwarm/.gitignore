@@ -1,0 +1,43 @@
+# Dependencies
+/models
+/snapshots
+/node_modules
+/dist
+/vendor
+
+# Build artifacts
+*.tar.gz
+*.log
+coverage.out
+bin/
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test artifacts
+*.prof
+*.out
+
+# OS
+Thumbs.db
+.DS_Store

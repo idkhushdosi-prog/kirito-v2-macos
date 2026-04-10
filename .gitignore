@@ -1,0 +1,101 @@
+```
+# Build artifacts
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Go specific
+*.test
+*.prof
+go.exe
+*.mod
+*.sum
+
+# Dependencies
+node_modules/
+vendor/
+
+# Python related (in case of mixed project)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.ENV
+.env
+.env.local
+.env.*
+.python-version
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git/modules/
+.svn/
+.hg/
+
+# Web build artifacts (for frontend in web/context-board)
+dist/
+build/
+public/dist/
+public/build/
+*.min.js
+*.min.css
+*.bundle.js
+*.bundle.css
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+*.out
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+.coverage.*
+
+# Temp files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Environment variables
+.env
+.env.local
+.env.*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+```

@@ -1,0 +1,35 @@
+{
+  "orchestrator": {
+    "version": "1.0.0",
+    "memory_limit_gb": 4.6,
+    "thermal_sleep_ms": 2500,
+    "ram_wait_threshold_gb": 1.2,
+    "max_retries": 3,
+    "temperature_increment": 0.2,
+    "workspace_dir": "./workspace",
+    "snapshots_dir": "./snapshots",
+    "skills_dir": "./skills",
+    "memory_dir": "./memory",
+    "models_dir": "./models",
+    "sandbox": {
+      "image": "swarm-sandbox:latest",
+      "network_mode": "none",
+      "readonly_rootfs": true,
+      "memory_mb": 256,
+      "cpu_shares": 512,
+      "auto_remove": true
+    },
+    "rate_limit": {
+      "messages_per_second": 0.33,
+      "max_chars": 4000,
+      "max_file_size_mb": 5
+    },
+    "telemetry": {
+      "enabled": true,
+      "log_level": "info",
+      "websocket_endpoint": "/ws",
+      "log_rotation_days": 7,
+      "max_log_size_mb": 100
+    }
+  }
+}

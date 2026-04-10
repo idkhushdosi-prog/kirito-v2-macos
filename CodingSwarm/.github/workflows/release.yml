@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          
+      - name: Build Go Binary
+        run: |
+          GOOS=darwin GOARCH=arm64 go build -o bin/swarm-darwin-arm64 .
+          GOOS=linux GOARCH=amd64 go build -o bin/swarm-linux-amd64 .
+          
+      - name: Build Frontend
+        run: cd web/context-board && npm ci && npm run build
+        
+      - name: Create Release Archive
+        run: |
+          tar -czvf swarm-${{ github.ref_name }}-darwin-arm64.tar.gz bin/swarm-darwin-arm64 web/context-board/dist
+          tar -czvf swarm-${{ github.ref_name }}-linux-amd64.tar.gz bin/swarm-linux-amd64 web/context-board/dist
+          
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            swarm-*-darwin-arm64.tar.gz
+            swarm-*-linux-amd64.tar.gz
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
