@@ -1,0 +1,104 @@
+{
+  "modules": [
+    {
+      "id": "mod-tdd-strict",
+      "name": "Strict TDD Enforcer",
+      "description": "Forces Red-Green-Refactor cycle. Refuses to write implementation before test.",
+      "trigger": "tdd, test-driven, red green, test first",
+      "prompt_snippet": "RULE: You must follow strict TDD. 1. Write a failing test first. 2. Run it (RED). 3. Write minimal code to pass. 4. Run it (GREEN). 5. Refactor. DO NOT write implementation code before the test exists.",
+      "dependencies": [],
+      "memory_footprint": 256,
+      "is_active": true
+    },
+    {
+      "id": "mod-security-owasp",
+      "name": "OWASP Top 10 Scanner",
+      "description": "Automatically checks generated code against OWASP Top 10 vulnerabilities.",
+      "trigger": "security, vulnerability, owasp, injection, xss",
+      "prompt_snippet": "SECURITY CHECK: Before outputting code, scan mentally for: SQL Injection, XSS, CSRF, SSRF, IDOR. If any found, FIX them before output. Add input validation and parameterized queries by default.",
+      "dependencies": [],
+      "memory_footprint": 312,
+      "is_active": true
+    },
+    {
+      "id": "mod-performance-big-o",
+      "name": "Big-O Optimizer",
+      "description": "Analyzes algorithmic complexity and suggests O(n) improvements.",
+      "trigger": "performance, optimize, slow, big-o, complexity, scale",
+      "prompt_snippet": "PERFORMANCE ANALYSIS: Identify all loops and recursive calls. Calculate Big-O. If O(n²) or worse, propose O(n) or O(log n) alternative using hash maps, two pointers, or divide-and-conquer. Mention trade-offs.",
+      "dependencies": [],
+      "memory_footprint": 288,
+      "is_active": true
+    },
+    {
+      "id": "mod-accessibility-wcag",
+      "name": "WCAG 2.1 Compliance",
+      "description": "Ensures all UI components meet WCAG AA standards.",
+      "trigger": "accessibility, a11y, wcag, screen reader, aria",
+      "prompt_snippet": "ACCESSIBILITY CHECK: All inputs need labels. All images need alt text. Color contrast must be ≥4.5:1. Add aria-live regions for dynamic content. Ensure keyboard navigation works. Test with tab order.",
+      "dependencies": [],
+      "memory_footprint": 275,
+      "is_active": true
+    },
+    {
+      "id": "mod-error-handling-defensive",
+      "name": "Defensive Error Handling",
+      "description": "Enforces comprehensive error handling with no ignored errors.",
+      "trigger": "error handling, robust, production, panic, crash",
+      "prompt_snippet": "DEFENSIVE CODING: Every function call that returns an error MUST be checked. No `err != nil` ignores. Use early returns. Add context to errors with fmt.Errorf(\"%w\", err). Validate all inputs at function boundaries.",
+      "dependencies": [],
+      "memory_footprint": 260,
+      "is_active": true
+    },
+    {
+      "id": "mod-git-commit-conventional",
+      "name": "Conventional Commits",
+      "description": "Formats git commits according to Conventional Commits spec.",
+      "trigger": "git commit, versioning, changelog, semantic",
+      "prompt_snippet": "GIT COMMIT FORMAT: Use format: `<type>(<scope>): <description>`. Types: feat, fix, chore, docs, style, refactor, test, perf. Add BREAKING CHANGE: footer if API changes. Keep subject <72 chars.",
+      "dependencies": [],
+      "memory_footprint": 240,
+      "is_active": true
+    },
+    {
+      "id": "mod-docker-multi-stage",
+      "name": "Multi-Stage Docker Builder",
+      "description": "Optimizes Docker images using multi-stage builds for minimal size.",
+      "trigger": "docker, container, image size, deployment, kubernetes",
+      "prompt_snippet": "DOCKER OPTIMIZATION: Use multi-stage builds. Stage 1: Full SDK for build. Stage 2: Distroless or Alpine for runtime. Copy only binaries. No dev dependencies. Run as non-root user. Add HEALTHCHECK.",
+      "dependencies": [],
+      "memory_footprint": 295,
+      "is_active": true
+    },
+    {
+      "id": "mod-api-versioning-strategy",
+      "name": "API Versioning Strategy",
+      "description": "Implements proper API versioning with deprecation warnings.",
+      "trigger": "api version, deprecate, v2, breaking change, rest",
+      "prompt_snippet": "API VERSIONING: Use URL versioning (/v1/, /v2/). Add Deprecation header for old versions. Document sunset date. Maintain backward compatibility for ≥6 months. Use feature flags for gradual rollout.",
+      "dependencies": [],
+      "memory_footprint": 268,
+      "is_active": true
+    },
+    {
+      "id": "mod-database-indexing-advisor",
+      "name": "Database Indexing Advisor",
+      "description": "Suggests optimal indexes for query patterns.",
+      "trigger": "database, index, slow query, sql optimization, postgres, mysql",
+      "prompt_snippet": "INDEX ADVISOR: Analyze WHERE, JOIN, ORDER BY clauses. Suggest B-Tree for equality/range. GIN for JSON/array. Composite indexes for multi-column filters. Warn about over-indexing write-heavy tables.",
+      "dependencies": [],
+      "memory_footprint": 282,
+      "is_active": true
+    },
+    {
+      "id": "mod-memory-leak-detector",
+      "name": "Memory Leak Detector",
+      "description": "Identifies potential memory leaks in Go/Python/Node code.",
+      "trigger": "memory leak, oom, heap, gc, allocation",
+      "prompt_snippet": "MEMORY AUDIT: Check for: unclosed channels, goroutine leaks, global variables growing indefinitely, missing defer close(), circular references in Python, event listener accumulation in Node. Suggest pprof/heap dump.",
+      "dependencies": [],
+      "memory_footprint": 305,
+      "is_active": true
+    }
+  ]
+}

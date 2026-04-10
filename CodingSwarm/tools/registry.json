@@ -1,0 +1,84 @@
+{
+  "tools": [
+    {
+      "name": "grep",
+      "command": "grep",
+      "args": ["-n", "-H", "--color=never"],
+      "timeout_s": 30,
+      "sandbox": false,
+      "input_type": "text"
+    },
+    {
+      "name": "ast_parse",
+      "command": "go",
+      "args": ["run", "cmd/ast_parser/main.go"],
+      "timeout_s": 60,
+      "sandbox": true,
+      "input_type": "file"
+    },
+    {
+      "name": "git_diff",
+      "command": "git",
+      "args": ["diff", "--no-color"],
+      "timeout_s": 30,
+      "sandbox": false,
+      "input_type": "none"
+    },
+    {
+      "name": "go_build",
+      "command": "go",
+      "args": ["build", "-v", "./..."],
+      "timeout_s": 120,
+      "sandbox": true,
+      "input_type": "none"
+    },
+    {
+      "name": "go_test",
+      "command": "go",
+      "args": ["test", "-v", "-race", "./..."],
+      "timeout_s": 300,
+      "sandbox": true,
+      "input_type": "none"
+    },
+    {
+      "name": "npm_test",
+      "command": "npm",
+      "args": ["test", "--"],
+      "timeout_s": 120,
+      "sandbox": true,
+      "input_type": "none"
+    },
+    {
+      "name": "python_run",
+      "command": "python3",
+      "args": [],
+      "timeout_s": 60,
+      "sandbox": true,
+      "input_type": "script"
+    },
+    {
+      "name": "playwright_test",
+      "command": "npx",
+      "args": ["playwright", "test"],
+      "timeout_s": 180,
+      "sandbox": true,
+      "input_type": "none"
+    },
+    {
+      "name": "trivy_scan",
+      "command": "trivy",
+      "args": ["fs", "--severity", "CRITICAL,HIGH", "--format", "json"],
+      "timeout_s": 120,
+      "sandbox": true,
+      "input_type": "directory"
+    },
+    {
+      "name": "docker_run",
+      "command": "docker",
+      "args": ["run", "--rm", "--network=none"],
+      "timeout_s": 300,
+      "sandbox": false,
+      "input_type": "image"
+    }
+  ]
+}
